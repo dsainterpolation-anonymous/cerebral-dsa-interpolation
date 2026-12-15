@@ -1,0 +1,56 @@
+# ISLES'24 (TUM subset)
+
+data:
+  dataset: isles
+  root: data/ISLES24
+  frame_times: data/ISLES24/frame_times.csv
+  vessel_masks: DSA_arteriesTr
+  size: [1024, 1024]
+  zero_pixels: text
+
+model:
+  base: 8
+  fc_dim: 64
+  stem_dim: 256
+  stem_layers: 2
+  expansion: 1.0
+  reduction: 2
+  lower_width: 12
+  pe_base: 1.25
+
+train:
+  steps: 12000
+  batch_size: 8
+  lr: 0.0005
+  warmup_frac: 0.1
+  log_every: 500
+  seed: 0
+  out: output
+
+physics:
+  rise_width_s: 0.1
+  fall_width_start_s: 0.3
+  fall_width_min_s: 0.02
+  min_plateau_ratio: 2.0
+  kappa: 0.1
+  max_speed_factor: 3.0
+  amplitude_cap: 1.5
+  max_cbf: 20.0
+  min_mtt: 0.1
+  plateau_start_factors: [0.5, 1.0, 2.0]
+  search_steps: 500
+  fit_steps: 2000
+  fit_lr: 0.05
+  weight: 5.0
+  start_frac: 0.3
+  full_frac: 0.5
+  end_frac: 1.0
+  per_interval: 1
+  every_n_steps: 2
+  residue_lr: 0.01
+
+output:
+  save_weights: true
+  metrics: true
+  video: true
+  video_step: 0.05

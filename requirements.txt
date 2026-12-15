@@ -1,0 +1,11 @@
+# Tested with Python 3.11 and these versions.
+numpy==2.4.6
+scipy==1.17.1
+torch==2.14.1
+nibabel==5.4.2
+scikit-image==0.26.0
+pytorch-msssim==1.0.0
+PyYAML==6.0.3
+pillow==12.3.0
+imageio-ffmpeg==0.6.0
+pandas==3.1.1
